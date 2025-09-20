@@ -1,0 +1,55 @@
+version: '3.8'
+services:
+    delhi:
+      image: postgres:latest
+      restart: always
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: admin@123
+        POSTGRES_DB: postgres
+      ports:
+        - "5433:5432"
+      volumes:
+        - delhi_data:/var/lib/postgresql/data
+
+    mumbai:
+      image: postgres:latest
+      restart: always
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: admin@123
+        POSTGRES_DB: postgres
+      ports:
+        - "5434:5432"
+      volumes:
+        - mumbai_data:/var/lib/postgresql/data
+
+    bengaluru:
+      image: postgres:latest
+      restart: always
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: admin@123
+        POSTGRES_DB: postgres
+      ports:
+        - "5435:5432"
+      volumes:
+        - bengaluru_data:/var/lib/postgresql/data
+
+    default:
+      image: postgres:latest
+      restart: always
+      environment:
+        POSTGRES_USER: postgres
+        POSTGRES_PASSWORD: admin@123
+        POSTGRES_DB: postgres
+      ports:
+        - "5432:5432"
+      volumes:
+        - default:/var/lib/postgresql/data
+
+volumes:
+  delhi_data:
+  mumbai_data:
+  bengaluru_data:
+  default:
